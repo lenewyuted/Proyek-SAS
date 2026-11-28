@@ -9,6 +9,7 @@ if (!defined('BASE_URL')) {
     define('BASE_URL', 'http://localhost:3000');
 }
 
+
 require_once __DIR__ . '/../../middleware/auth.php';
 $authUser = isLoggedIn() ? getAuthUser() : null;
 
@@ -16,7 +17,7 @@ $userId = isset($_SESSION['user']['id']) ? (int) $_SESSION['user']['id'] : 0;
 $cartItems = $_SESSION['cart'] ?? [];
 
 $cartBadgeCount = 0;
-if ($userId > 0 && !empty($cartItems) && is_array($cartItems)) {
+if (!empty($cartItems) && is_array($cartItems)) {
     foreach ($cartItems as $item) {
         $cartBadgeCount += (int) ($item['quantity'] ?? 1);
     }
@@ -61,12 +62,14 @@ $baseUrl = rtrim(BASE_URL, '/');
             <i class="fa-solid fa-sliders"></i>
         </a>
 
-        <a href="<?= $baseUrl ?>/pages/user/cart/index.php" class="cart-icon-link">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <?php if ($cartBadgeCount > 0): ?>
-                <span class="cart-badge"><?= $cartBadgeCount ?></span>
-            <?php endif; ?>
-        </a>
+        <?php if ($authUser['role'] == "customer"): ?>
+            <a href="<?= $baseUrl ?>/pages/user/cart/index.php" class="cart-icon-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <?php if ($cartBadgeCount > 0): ?>
+                    <span class="cart-badge"><?= $cartBadgeCount ?></span>
+                <?php endif; ?>
+            </a>
+        <?php endif; ?>
 
         <!-- Dropdown User Account -->
         <div class="dropdown">
