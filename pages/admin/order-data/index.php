@@ -51,7 +51,7 @@ if (!function_exists('formatRupiah')) {
                 <table class="product-table">
                     <thead>
                         <tr>
-                            <th>Number</th>
+                            <th>#</th>
                             <th>Full Name</th>
                             <th>Phone Number</th>
                             <th>Address</th>

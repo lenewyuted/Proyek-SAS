@@ -185,7 +185,7 @@ unset($_SESSION['flash_success'], $_SESSION['flash_error']);
                                     </form>
                                 <?php endif; ?>
 
-                                <a href="detail.php?order=<?= urlencode($orderNumber) ?>" class="btn-order-detail">
+                                <a href="../checkout/success.php?order=<?= urlencode($orderNumber) ?>" class="btn-order-detail">
                                     View Detail <i class="fa-solid fa-chevron-right"></i>
                                 </a>
                             </div>
