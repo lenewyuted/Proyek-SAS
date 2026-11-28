@@ -5,19 +5,33 @@ require_once __DIR__ . "/../../validations/auth-validation.php";
 require_once __DIR__ . "/../../repositories/user-repository.php";
 sessionStart();
 
-if(isset($_POST['login']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if (isset($_POST['login']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $request = getLoginRequest($_POST);
         $errors = validateLogin($request);
         $user = getUserByEmail($request['email']);
 
-        if(count($errors) === 0) {
-            if(!$user && !password_verify($request['password'], $user['password'])) {
-                $errors['login'] = "Email atau kata sandi salah";
+        if (count($errors) === 0) {
+            if ($user) {
+                if (!password_verify($request['password'], $user['password'])) {
+                    $_SESSION['errors'] = [
+                        "login" => "Email atau kata sandi salah",
+                    ];
+
+                    header('location: ' . LOGIN_URL);
+                    exit;
+                }
+            } else {
+                $_SESSION['errors'] = [
+                    "login" => "Akun tidak terdaftar",
+                ];
+
+                header('location: ' . LOGIN_URL);
+                exit;
             }
         }
 
-        if(count($errors) > 0) {
+        if (count($errors) > 0) {
             $_SESSION['errors'] = $errors;
             unset($request['password']);
             $_SESSION['old'] = $request;
@@ -45,10 +59,7 @@ if(isset($_POST['login']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header("Location: " . $redirectUrl);
         exit;
-        
     } catch (PDOException $e) {
         throw $e;
-
     }
 }
-?>

@@ -1,3 +1,11 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+sessionStart();
+
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 

@@ -1,3 +1,11 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+sessionStart();
+
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -22,12 +30,18 @@
     Discover Premium PC Components Built for Performance, Speed, and Reliability
   </div>
   <div class="login-wrapper">
+
     <div class="login-container">
       <div class="login-form-section">
         <div class="login-header">
           <h2>Welcome Back</h2>
           <p>Login to your account</p>
         </div>
+        <?php if (count($errors) > 0): ?>
+          <div class="alert-box alert-error">
+            <i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($errors['login']) ?>
+          </div>
+        <?php endif; ?>
         <form action="../../actions/auth/login.php" method="POST" class="login-form">
           <div class="form-group">
             <label for="email">Email</label>
