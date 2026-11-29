@@ -236,35 +236,51 @@ body {
 }
 
 .quantity-selector {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  border: 1.5px solid var(--border-card);
+  justify-content: space-between;
+  width: 112px; /* Kunci lebar total box agar tidak pernah melebar/menyempit */
+  min-width: 112px;
+  max-width: 112px;
+  height: 44px;
+  border: 1.5px solid var(--primary-blue, #0056c6);
   border-radius: 8px;
-  background-color: var(--white);
+  background-color: #ffffff;
   overflow: hidden;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .qty-btn {
-  background: none;
+  width: 34px;
+  height: 100%;
   border: none;
-  padding: 12px 18px;
-  font-size: 18px;
+  background: transparent;
+  color: var(--primary-blue, #0056c6);
+  font-size: 16px;
   font-weight: 700;
-  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: background 0.2s;
+  flex-shrink: 0;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .qty-btn:hover {
-  background-color: var(--bg-blue-light);
-  color: var(--primary-blue);
+  background-color: var(--light-blue-bg, #eaf2ff);
 }
 
 .qty-value {
-  padding: 0 16px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-dark);
+  flex: 1;
+  width: 40px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark, #1e293b);
+  font-variant-numeric: tabular-nums; /* Membuat lebar tiap digit angka (1 vs 8) sama persis */
+  user-select: none;
 }
 
 .btn-add-to-cart {
