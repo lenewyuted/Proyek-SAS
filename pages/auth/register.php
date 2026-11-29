@@ -17,6 +17,7 @@ unset($_SESSION['errors']);
   <!-- Font & icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- CSS -->
   <link rel="stylesheet" href="../styles/base.css">
@@ -34,6 +35,12 @@ unset($_SESSION['errors']);
           <h2>Create Your Account</h2>
           <p>Join Techhub for better shopping!</p>
         </div>
+        <?php if (count($errors) > 0): ?>
+          <div class="alert-box alert-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span><?= htmlspecialchars(reset($errors)) ?></span>
+          </div>
+        <?php endif; ?>
         <form action="../../actions/auth/register.php" method="POST" class="register-form">
           <div class="form-group">
             <label for="fullname">Full name</label>
