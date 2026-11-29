@@ -99,6 +99,11 @@ img {
   display: none;
 }
 
+#featured-products,
+#newest-products {
+  scroll-margin-top: 20px;
+}
+
 /* ---------- PAKSA KEDUANYA SEJAJAR SEMPURNA ---------- */
 .header-container,
 .hero-banner,

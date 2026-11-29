@@ -223,7 +223,7 @@ if (!$isSearching && $selectedCategory > 0) {
         <?php endif; ?>
 
         <!-- FEATURED PRODUCT -->
-        <section class="section-container">
+        <section class="section-container" id="featured-products">
             <h2 class="section-title">Featured Product</h2>
             <div class="products-grid">
                 <?php if (!empty($products)): ?>
@@ -264,7 +264,7 @@ if (!$isSearching && $selectedCategory > 0) {
         </section>
 
         <!-- PROMO BANNER -->
-        <section class="section-container">
+        <section class="section-container" id="newest-products">
             <div class="promo-grid">
                 <?php foreach ($banners as $b): ?>
                     <div class="promo-card">
