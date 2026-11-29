@@ -3,15 +3,15 @@
 //mekanisme untuk menghandle sesuatu kepada pengguna yg dmn sebelum dia akan mengakses sebuah halaman atau action.
 //sebelum masuk ke halaman daftar buku, kt bs cek dlu status user dan tangkap aksi yg dilakukan
 
-const LOGIN_URL = "/pages/auth/login.php";//simpan lokasi halaman login
-const LANDING_PAGE =  "/pages/landing-page/index.php";//menyimpan lokasi halaman daftar buku
+const LOGIN_URL = "/pages/auth/login.php"; //simpan lokasi halaman login
+const LANDING_PAGE =  "/pages/landing-page/index.php"; //menyimpan lokasi halaman daftar buku
 const ADMIN_DASHBOARD = "/pages/admin/dashboard/index.php";
 const FORBIDDEN_URL = "/pages/errors/403.php"; //memberitahu tindakan yg dilarang
 
 //Mengecek apakah sebuah session itu sudah dimulai atau belum, jika belum maka session akan dimulai
 function sessionStart()
 {
-    if(session_status() === PHP_SESSION_NONE) {
+    if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
 }
@@ -44,14 +44,14 @@ function hasRole(array $roles)
 {
     $user = getAuthUser();
     $isUserHasAuthorizeRole = $user != null && in_array($user['role'], $roles); //in_array parameter pertama itu apa yg ingin km cari, contohnya string admin. parameter kedua itu array tergantung pada apa yang ingin kita cari,  contoh parameter pertama = "admin", parameter kedua isinya ["admin", "member"]. in_array melakukan pengecekan apakah parameter kedua memiliki setidaknya 1 data pada parameter pertama 
-    
+
     return $isUserHasAuthorizeRole;
 }
 
 //Menghandle pengguna yg belum login
 function requireAuth()
 {
-    if(!isLoggedIn()) {
+    if (!isLoggedIn()) {
         $_SESSION['errors'] = [
             'login' => "Silakan login terlebih dahulu sebelum mengakses halaman ini"
         ];
@@ -62,11 +62,11 @@ function requireAuth()
 }
 
 //Menghandle pengguna yg tidak memiliki role yg sesuai atau tidak terautorisasi
-function requireRole(array $roles) 
+function requireRole(array $roles)
 {
     requireAuth();
-    
-    if(!hasRole($roles)) {
+
+    if (!hasRole($roles)) {
         header('location: ' . FORBIDDEN_URL);
         exit;
     }
@@ -75,9 +75,8 @@ function requireRole(array $roles)
 //Menghandle pengguna yg sudah login sebelumnya
 function requireGuest()
 {
-    if(isLoggedIn()) {
+    if (isLoggedIn()) {
         header('location: ' . LANDING_PAGE);
         exit; //menonaktifkan kode setelahnya 
     }
 }
-?>
