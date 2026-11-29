@@ -9,7 +9,6 @@ if (!defined('BASE_URL')) {
     define('BASE_URL', 'http://localhost:3000');
 }
 
-
 require_once __DIR__ . '/../../middleware/auth.php';
 $authUser = isLoggedIn() ? getAuthUser() : null;
 
@@ -62,7 +61,7 @@ $baseUrl = rtrim(BASE_URL, '/');
             <i class="fa-solid fa-sliders"></i>
         </a>
 
-        <?php if ($authUser['role'] == "customer"): ?>
+        <?php if (($authUser['role'] ?? '') !== 'admin'): ?>
             <a href="<?= $baseUrl ?>/pages/user/cart/index.php" class="cart-icon-link">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <?php if ($cartBadgeCount > 0): ?>
